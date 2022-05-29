@@ -7,7 +7,7 @@
     <properties>
         <javaVersion>1.8</javaVersion>
         <projectEncoding>utf-8</projectEncoding>
-        <processdashDir>${basedir}/../../processdash</processdashDir>
+        <processdashDir>${basedir}/../processdash</processdashDir>
         <distDir>${processdashDir}/dist</distDir>
         <proxyVoleVersion>1.0.17</proxyVoleVersion>
     </properties>
