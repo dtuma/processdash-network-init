@@ -9,6 +9,7 @@
         <projectEncoding>utf-8</projectEncoding>
         <processdashDir>${basedir}/../../processdash</processdashDir>
         <distDir>${processdashDir}/dist</distDir>
+        <proxyVoleVersion>1.0.17</proxyVoleVersion>
     </properties>
 
   <dependencies>
@@ -16,15 +17,14 @@
   	<dependency>
   		<groupId>org.bidib.com.github.markusbernhardt</groupId>
   		<artifactId>proxy-vole</artifactId>
-  		<version>1.0.16</version>
+  		<version>${proxyVoleVersion}</version>
   	</dependency>
 
-        <!-- cac-agent
         <dependency>
-            <groupId>com.github.MoebiusSolutions</groupId>
-            <artifactId>cac-agent</artifactId>
-            <version>1.14-SNAPSHOT</version>
-        </dependency> -->
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>1.7.32</version>
+        </dependency>
   </dependencies>
 
     <build>
@@ -44,6 +44,7 @@
 			  <Implementation-Title>Network Initializer</Implementation-Title>
 			  <Implementation-Vendor>Tuma Solutions, LLC</Implementation-Vendor>
 			  <Implementation-Version>${pom.version}</Implementation-Version>
+			  <Proxy-Vole-Version>${proxyVoleVersion}</Proxy-Vole-Version>
 			  <Dash-Pkg-ID>network-init</Dash-Pkg-ID>
                           <Dash-Pkg-Version>${pom.version}</Dash-Pkg-Version>
                           <Dash-Pkg-Requires-Version>2.6.8+</Dash-Pkg-Requires-Version>
