@@ -1,0 +1,129 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>net.sourceforge.processdash</groupId>
+  <artifactId>proxy-vole</artifactId>
+  <version>0.1.0</version>
+  
+    <properties>
+        <javaVersion>1.8</javaVersion>
+        <projectEncoding>utf-8</projectEncoding>
+        <processdashDir>${basedir}/../../processdash</processdashDir>
+        <distDir>${processdashDir}/dist</distDir>
+    </properties>
+
+  <dependencies>
+        <!-- proxy-vole -->
+  	<dependency>
+  		<groupId>org.bidib.com.github.markusbernhardt</groupId>
+  		<artifactId>proxy-vole</artifactId>
+  		<version>1.0.16</version>
+  	</dependency>
+
+        <!-- cac-agent
+        <dependency>
+            <groupId>com.github.MoebiusSolutions</groupId>
+            <artifactId>cac-agent</artifactId>
+            <version>1.14-SNAPSHOT</version>
+        </dependency> -->
+  </dependencies>
+
+    <build>
+
+        <plugins>
+            <!-- create single uber-JAR file with all dependencies -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>2.0</version>
+                <configuration>
+                    <finalName>network-init</finalName>
+		    <transformers>
+                      <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                        <manifestEntries>
+			  <Main-Class>net.sourceforge.processdash.tool.bridge.impl.NetworkInitializer</Main-Class>
+			  <Implementation-Title>Network Initializer</Implementation-Title>
+			  <Implementation-Vendor>Tuma Solutions, LLC</Implementation-Vendor>
+			  <Implementation-Version>${pom.version}</Implementation-Version>
+			  <Dash-Pkg-ID>network-init</Dash-Pkg-ID>
+                          <Dash-Pkg-Version>${pom.version}</Dash-Pkg-Version>
+                          <Dash-Pkg-Requires-Version>2.6.8+</Dash-Pkg-Requires-Version>
+			  <Dash-Pkg-Name>Network Initializer</Dash-Pkg-Name>
+                          <Dash-Pkg-Localizable>false</Dash-Pkg-Localizable>
+                        </manifestEntries>
+                      </transformer>
+		    </transformers>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!--JAR signing-->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jarsigner-plugin</artifactId>
+                <version>1.2</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>sign</goal>
+                        </goals>
+                    </execution>
+                </executions>
+
+                <configuration>
+                    <archive>${project.build.directory}/network-init.jar</archive>
+
+                    <!--uses default keystore; override with -Djarsigner.keystore -->
+                    <!--provide keystore password with -Djarsigner.storepass -->
+                    <!--provide key password with -Djarsigner.keypass -->
+                    <alias>${signAlias.dashAddOn}</alias>
+
+                    <!-- verify options-->
+                    <certs>true</certs>
+                </configuration>
+            </plugin>
+
+            <!-- Resources -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>2.5</version>
+                <configuration>
+                    <encoding>${projectEncoding}</encoding>
+                    <outputDirectory/>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>deploy-add-on</id>
+                        <phase>install</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <overwrite>true</overwrite>
+                            <outputDirectory>${distDir}</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.build.directory}</directory>
+                                    <filtering>false</filtering>
+                                    <includes>
+                                       <include>network-init.jar</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
